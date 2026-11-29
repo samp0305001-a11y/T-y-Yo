@@ -9,9 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+.preview-banner{position:sticky;top:0;z-index:50;background:#e9efe8;color:#183d30;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;font:600 14px "DM Sans",sans-serif;box-shadow:0 2px 12px #183d3020}
+.preview-banner[hidden]{display:none}
+.preview-banner button{border:1px solid #183d30;border-radius:20px;background:transparent;color:#183d30;padding:7px 13px;cursor:pointer;font:inherit}
+.text-customizer{margin-top:18px;padding-top:14px;border-top:1px solid #d9dfd8}
+.text-customizer summary{cursor:pointer;color:#183d30;font-weight:700;padding:8px 0}
+.text-customizer label{display:block;margin:12px 0;font-size:14px}
+.text-customizer input,.text-customizer textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #cbd4ca;border-radius:8px;font:inherit;background:#fff}
+#introSubtitle,#closingMessage{white-space:pre-line}
+.day-window.preview-unlocked{cursor:pointer}
+</style>
 </head>
 <body>
 <div class="paper-grain"></div>
+<div id="previewBanner" class="preview-banner" hidden><span>Estás viendo la vista previa: puedes abrir cualquiera de los 24 días.</span><button id="previewExitBtn" type="button">Salir de la vista previa</button></div>
 <header class="topbar">
   <a class="wordmark" href="#" aria-label="Inicio">tú y yo<span>♡</span></a>
   <button class="admin-link" id="adminOpen">mi rincón privado</button>
@@ -19,9 +31,9 @@
 
 <main>
   <section class="intro">
-    <p class="eyebrow">UN PEQUEÑO REGALO PARA TI</p>
-    <h1>tú <i>&</i> yo</h1>
-    <p class="subtitle">24 días, 24 pequeñas formas de decirte<br class="desktop"> cuánto me alegra compartir la vida contigo.</p>
+    <p class="eyebrow" id="introEyebrow">UN PEQUEÑO REGALO PARA TI</p>
+    <h1><span id="mainTitle">tú &amp; yo</span></h1>
+    <p class="subtitle" id="introSubtitle">24 días, 24 pequeñas formas de decirte<br class="desktop"> cuánto me alegra compartir la vida contigo.</p>
     <div class="date-line"><span></span><p id="todayLabel">DICIEMBRE · 2026</p><span></span></div>
   </section>
 
@@ -36,18 +48,18 @@
       </div>
       <div class="house-base"></div>
     </div>
-    <p class="house-caption">Elige una ventanita y descubre lo que guarda para ti.</p>
-    <div class="legend"><span class="legend-dot available"></span> disponible <span class="legend-dot locked"></span> todavía no</div>
+    <p class="house-caption" id="houseCaption">Elige una ventanita y descubre lo que guarda para ti.</p>
+    <div class="legend"><span class="legend-dot available"></span> <span id="availableText">disponible</span> <span class="legend-dot locked"></span> <span id="lockedText">todavía no</span></div>
   </section>
 
   <section class="closing-note">
     <span class="tiny-star">✳</span>
-    <p>He guardado un pedacito de nosotras<br> detrás de cada ventana.</p>
-    <span class="signature">con todo mi amor ♡</span>
+    <p id="closingMessage">He guardado un pedacito de nosotras<br> detrás de cada ventana.</p>
+    <span class="signature" id="closingSignature">con todo mi amor ♡</span>
   </section>
 </main>
 
-<footer>HECHO CON AMOR · DICIEMBRE 2026</footer>
+<footer id="pageFooter">HECHO CON AMOR · DICIEMBRE 2026</footer>
 
 <div class="modal-backdrop" id="surpriseModal" aria-hidden="true">
   <article class="surprise-card" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
@@ -55,7 +67,7 @@
     <p class="modal-day" id="surpriseDay">DÍA 01</p>
     <h2 id="surpriseTitle">Una sorpresa para ti</h2>
     <div id="surpriseBody" class="surprise-body"></div>
-    <p class="modal-signoff">tú & yo <span>♡</span></p>
+    <p class="modal-signoff" id="modalSignoff">tú & yo ♡</p>
   </article>
 </div>
 
@@ -97,9 +109,29 @@
       <label class="check-row"><input id="editPublished" type="checkbox"> Esta sorpresa está lista para mostrarse</label>
       <div class="button-row">
         <button class="primary-btn" id="saveBtn">Guardar sorpresa</button>
-        <button class="secondary-btn" id="previewBtn">Vista previa</button>
+        <button class="secondary-btn" id="previewBtn">Vista previa de este día</button>
+        <button class="secondary-btn" id="previewCalendarBtn" type="button">Vista previa de los 24 días</button>
       </div>
       <p class="status" id="saveStatus"></p>
+      <details class="text-customizer">
+        <summary>Personalizar los textos del calendario</summary>
+        <label>Título principal<input id="text_mainTitle" maxlength="50"></label>
+        <p class="small-note">Escribe aquí tus propias frases. Al guardarlas, se actualizarán para todas las personas que visiten el calendario.</p>
+        <label>Frase pequeña de bienvenida<input id="text_eyebrow" maxlength="100"></label>
+        <label>Texto debajo del título<textarea id="text_subtitle" rows="2"></textarea></label>
+        <label>Frase debajo de la casita<input id="text_houseCaption" maxlength="160"></label>
+        <label>Texto de la leyenda: día disponible<input id="text_availableLabel" maxlength="40"></label>
+        <label>Texto de la leyenda: día bloqueado<input id="text_lockedLabel" maxlength="40"></label>
+        <label>Mensaje al final del calendario<textarea id="text_closingMessage" rows="2"></textarea></label>
+        <label>Firma<textarea id="text_signature" rows="2"></textarea></label>
+        <label>Texto del pie de página<input id="text_footer" maxlength="100"></label>
+        <label>Título de los días bloqueados<input id="text_lockedTitle" maxlength="100"></label>
+        <label>Mensaje de los días bloqueados<textarea id="text_lockedMessage" rows="2"></textarea></label>
+        <label>Título predeterminado de una sorpresa<input id="text_genericTitle" maxlength="100"></label>
+        <label>Firma al abrir una sorpresa<input id="text_signoff" maxlength="80"></label>
+        <button class="primary-btn" id="saveTextsBtn" type="button">Guardar textos</button>
+        <p class="status" id="textsStatus"></p>
+      </details>
       <p class="small-note">Puedes editar cualquier día, incluso si diciembre ya empezó. Los cambios guardados se reflejan para quien visite el enlace.</p>
     </div>
   </article>
