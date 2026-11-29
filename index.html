@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183d30">
+<title>tú y yo — 24 pequeños recuerdos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="paper-grain"></div>
+<header class="topbar">
+  <a class="wordmark" href="#" aria-label="Inicio">tú y yo<span>♡</span></a>
+  <button class="admin-link" id="adminOpen">mi rincón privado</button>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">UN PEQUEÑO REGALO PARA TI</p>
+    <h1>tú <i>&</i> yo</h1>
+    <p class="subtitle">24 días, 24 pequeñas formas de decirte<br class="desktop"> cuánto me alegra compartir la vida contigo.</p>
+    <div class="date-line"><span></span><p id="todayLabel">DICIEMBRE · 2026</p><span></span></div>
+  </section>
+
+  <section class="house-section" aria-label="Calendario de adviento">
+    <div class="house-wrap">
+      <div class="roof"><div class="roof-top"></div><div class="roof-bow">⌁</div></div>
+      <div class="house">
+        <div class="attic-window"><span></span></div>
+        <div class="facade-grid" id="calendarGrid"></div>
+        <div class="front-door"><span class="door-knob"></span></div>
+        <div class="steps"><i></i><i></i><i></i></div>
+      </div>
+      <div class="house-base"></div>
+    </div>
+    <p class="house-caption">Elige una ventanita y descubre lo que guarda para ti.</p>
+    <div class="legend"><span class="legend-dot available"></span> disponible <span class="legend-dot locked"></span> todavía no</div>
+  </section>
+
+  <section class="closing-note">
+    <span class="tiny-star">✳</span>
+    <p>He guardado un pedacito de nosotras<br> detrás de cada ventana.</p>
+    <span class="signature">con todo mi amor ♡</span>
+  </section>
+</main>
+
+<footer>HECHO CON AMOR · DICIEMBRE 2026</footer>
+
+<div class="modal-backdrop" id="surpriseModal" aria-hidden="true">
+  <article class="surprise-card" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+    <button class="close-modal" data-close="surpriseModal" aria-label="Cerrar">×</button>
+    <p class="modal-day" id="surpriseDay">DÍA 01</p>
+    <h2 id="surpriseTitle">Una sorpresa para ti</h2>
+    <div id="surpriseBody" class="surprise-body"></div>
+    <p class="modal-signoff">tú & yo <span>♡</span></p>
+  </article>
+</div>
+
+<div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <article class="admin-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <button class="close-modal" data-close="adminModal" aria-label="Cerrar">×</button>
+    <p class="eyebrow">SOLO PARA QUIEN PREPARA LAS SORPRESAS</p>
+    <h2 id="adminTitle">Mi rincón privado</h2>
+    <div id="adminLogin">
+      <p class="helper">Inicia sesión para preparar o actualizar cualquier día del calendario.</p>
+      <label>Correo electrónico<input id="adminEmail" type="email" autocomplete="username" placeholder="tu correo"></label>
+      <label>Contraseña<input id="adminPassword" type="password" autocomplete="current-password" placeholder="tu contraseña"></label>
+      <button class="primary-btn" id="loginBtn">Entrar</button>
+      <p class="status" id="loginStatus"></p>
+      <p class="small-note">Primero configura tu cuenta privada siguiendo el archivo LEEME.</p>
+    </div>
+    <div id="adminEditor" hidden>
+      <div class="admin-toolbar">
+        <span id="adminUserLabel"></span>
+        <button class="text-btn" id="logoutBtn">Cerrar sesión</button>
+      </div>
+      <label>Fecha
+        <select id="editDay"></select>
+      </label>
+      <label>Título de la sorpresa<input id="editTitle" maxlength="90" placeholder="Ej. Una carta para cuando me extrañes"></label>
+      <label>Tipo de contenido
+        <select id="editType">
+          <option value="letter">Carta o mensaje</option>
+          <option value="photo">Fotografía</option>
+          <option value="song">Canción / playlist</option>
+          <option value="video">Video</option>
+          <option value="gift">Regalo / plan</option>
+          <option value="link">Enlace especial</option>
+        </select>
+      </label>
+      <label id="contentLabel">Texto, enlace o URL de la imagen/video
+        <textarea id="editContent" rows="5" placeholder="Escribe tu mensaje o pega aquí un enlace..."></textarea>
+      </label>
+      <label class="check-row"><input id="editPublished" type="checkbox"> Esta sorpresa está lista para mostrarse</label>
+      <div class="button-row">
+        <button class="primary-btn" id="saveBtn">Guardar sorpresa</button>
+        <button class="secondary-btn" id="previewBtn">Vista previa</button>
+      </div>
+      <p class="status" id="saveStatus"></p>
+      <p class="small-note">Puedes editar cualquier día, incluso si diciembre ya empezó. Los cambios guardados se reflejan para quien visite el enlace.</p>
+    </div>
+  </article>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
